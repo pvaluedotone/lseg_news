@@ -9,13 +9,14 @@ A Windows desktop application for collecting LSEG Workspace news for multiple co
 - Cursor-based headline pagination (100 headlines per page)
 - Full story text retrieval for each unique story ID, when available under the user's entitlement
 - Preserves headline response fields and metadata returned by LSEG
-- Exports separate headline and article CSV and Excel files
+- Exports separate headline and article CSV files
 - Runs retrieval in a background thread so the interface remains responsive
 
 ## Requirements
 
 - Windows 10/11
 - LSEG Workspace installed, running, and logged in on the same computer
+- Active LSEG/Refinitiv Workspace subscription with access to the required news content
 - Your Workspace account must be entitled to the relevant News API content and story text
 - Python 3.10 or later (use a version supported by the installed LSEG Data Library)
 
@@ -41,10 +42,12 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 ## LSEG Workspace configuration
 
-1. Open LSEG Workspace Desktop and sign in.
+1. Open LSEG Workspace Desktop and sign in with your Workspace account credentials.
 2. Run this downloader on the same Windows computer.
 3. The application calls `ld.open_session()` and uses the existing desktop login. For the Workspace Desktop session, LSEG's Quick Start says no additional login credentials are required.
 4. You do not need to put a username, password, or App Key into this project for the normal desktop-session workflow.
+
+If your account is not entitled to the selected feeds/sources, headlines or story text may be empty or unavailable even when the app runs successfully.
 
 If your organisation has a customised LSEG configuration, follow its local Workspace/Data Library setup instructions. Do not put passwords or secrets into the Python source code.
 
